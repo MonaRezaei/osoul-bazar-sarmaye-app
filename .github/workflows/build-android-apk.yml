@@ -11,7 +11,7 @@ permissions:
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
 
     steps:
       - name: Checkout repository
@@ -38,7 +38,7 @@ jobs:
       - name: Expo Prebuild (Android)
         run: npx expo prebuild --platform android --non-interactive --clean
 
-      - name: Configure release signing with debug keystore for direct APK install
+      - name: Ensure signing keystore exists
         run: |
           cd android/app
           if [ ! -f debug.keystore ]; then
@@ -66,7 +66,9 @@ jobs:
             ls -la android/app/build/outputs/apk/release/
             exit 1
           fi
-          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS=$(ls -d "$SDK_DIR"/build-tools/* | sort -V | tail -n 1)
+          echo "Using build-tools: $BUILD_TOOLS"
           "$BUILD_TOOLS/zipalign" -f -p 4 "$SRC" osoul-aligned.apk
           "$BUILD_TOOLS/apksigner" sign \
             --ks android/app/debug.keystore \

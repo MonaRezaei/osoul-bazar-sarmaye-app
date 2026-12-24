@@ -1,0 +1,26 @@
+{
+  "name": "اصول بازار سرمایه — آمادگی آزمون",
+  "short_name": "اصول بازار",
+  "description": "اپلیکیشن آفلاین آمادگی آزمون اصول بازار سرمایه ایران با ۱۴۰ سوال تشریحی، ۲۴ فرمول با مثال حل‌شده، درسنامه روان و آزمون شبیه‌ساز رسمی",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa-IR",
+  "background_color": "#064E3B",
+  "theme_color": "#065F46",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

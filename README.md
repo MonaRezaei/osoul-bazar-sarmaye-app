@@ -1,56 +1,42 @@
-# Welcome to your Expo app 👋
+# اپلیکیشن آفلاین آمادگی آزمون اصول بازار سرمایه ایران
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+اپلیکیشن فارسی، مدرن و **۱۰۰٪ آفلاین** برای تسلط کامل بر **۷ فصل رسمی آزمون اصول بازار سرمایه** (سازمان بورس و اوراق بهادار)، ساخته‌شده با **React Native + Expo**.
 
-## Get started
+---
 
-1. Install dependencies
+## لینک‌های دانلود و نصب مستقیم (کاملاً آفلاین)
 
-   ```bash
-   npm install
-   ```
+- **نسخه نصبی اندروید (`.apk` مستقیم و آفلاین):**
+  از بخش [GitHub Releases (آخرین نسخه)](https://github.com/MonaRezaei/osoul-bazar-sarmaye-app/releases/latest) فایل `osoul-bazar-sarmaye-android.apk` را دانلود و مستقیم روی گوشی اندرویدی نصب کنید.
+- **نسخه نصب‌شدنی آیفون (`iOS`) و وب (PWA آفلاین):**
+  لینک زیر را در **Safari آیفون** (یا Chrome اندروید) باز کنید:
+  **https://monarezaei.github.io/osoul-bazar-sarmaye-app/**
+  سپس در سافاری روی دکمه **Share (اشتراک‌گذاری)** بزنید و گزینه **Add to Home Screen (افزودن به صفحه اصلی)** را انتخاب کنید. پس از اولین باز شدن، کل اپ با تمام سوالات، درسنامه‌ها و فرمول‌ها **کاملاً آفلاین** کار می‌کند.
+  *(نکته فنی iOS: انتشار فایل نصبی بومی `.ipa` / TestFlight روی آیفون طبق قوانین اپل نیازمند اشتراک رسمی Apple Developer Program با هزینه ۹۹ دلار در سال است؛ تنظیمات `eas.json` برای بیلد بومی iOS در صورت داشتن اکانت اپل در همین ریپازیتوری آماده است.)*
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## امکانات اپلیکیشن
+- **۱۴۰ سوال استاندارد و راستی‌آزمایی‌شده** (دقیقاً ۲۰ سوال برای هر یک از ۷ فصل رسمی) با **پاسخ صحیح فوری، راه‌حل تشریحی گام‌به‌گام، زیرمبحث و نکته طلایی آزمونی**.
+- **درسنامه روان و مفهومی** برای هر ۷ فصل + خلاصه ۳۰ ثانیه‌ای.
+- **بانک ۲۴ فرمول ضروری آزمون** همراه با توضیح کاربرد، متغیرها، **مثال عددی حل‌شده** و **تله تستی**.
+- **برنامه مطالعه قابل تنظیم ۱، ۲ و ۳ ماهه** با چک‌لیست روزانه و ذخیره آفلاین.
+- **شبیه‌ساز آزمون رسمی سازمان بورس** (حالت ۱۴۰ سوالی / ۱۸۰ دقیقه‌ای، ۳۵ سوالی و ۱۴ سوالی) با **نمره منفی ۱/۳** و صدور **کارنامه رسمی** (حدنصاب ۳۵٪ هر درس، میانگین وزنی ۵۰٪ کل و تشخیص **قبولی مشروط تک‌درس**).
+- **تغییر تم زنده** (زمردی، سفید آبی، سفید صورتی) + **حالت روز و شب**.
+- **ذخیره‌سازی ۱۰۰٪ آفلاین** (بدون نیاز به اینترنت پس از نصب).
+- شامل فایل پژوهش جامع منابع و سوالات ادوار گذشته در `docs/research-osoul-bazar-sarmaye.md`.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+## اجرا و توسعه در VS Code
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+برای تست در مرورگر: `npm run web`
+برای ساخت `.apk` از طریق EAS Build:
+```bash
+npx eas-cli login
+npx eas-cli init
+npx eas-cli build -p android --profile preview
+```

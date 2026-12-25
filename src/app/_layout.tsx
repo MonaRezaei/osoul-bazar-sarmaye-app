@@ -53,6 +53,34 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
+          name="chapters"
+          options={{
+            title: 'فصل‌ها و درسنامه‌ها',
+            headerBackTitle: 'آزمون اصول',
+          }}
+        />
+        <Stack.Screen
+          name="formulas"
+          options={{
+            title: 'بانک فرمول‌های آزمون',
+            headerBackTitle: 'آزمون اصول',
+          }}
+        />
+        <Stack.Screen
+          name="plan"
+          options={{
+            title: 'برنامه‌ریزی آموزشی',
+            headerBackTitle: 'آزمون اصول',
+          }}
+        />
+        <Stack.Screen
+          name="exam"
+          options={{
+            title: 'شبیه‌ساز آزمون رسمی',
+            headerBackTitle: 'آزمون اصول',
+          }}
+        />
+        <Stack.Screen
           name="chapter/[id]"
           options={{
             title: 'تمرین فصل',
@@ -64,6 +92,13 @@ export default function RootLayout() {
           options={{
             title: 'مرور غلط‌ها و نشان‌شده‌ها',
             headerBackTitle: 'بازگشت',
+          }}
+        />
+        <Stack.Screen
+          name="option/[id]"
+          options={{
+            title: 'درسنامه و پادکست آپشن',
+            headerBackTitle: 'آموزش آپشن',
           }}
         />
       </Stack>

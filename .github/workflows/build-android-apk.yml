@@ -28,6 +28,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
 
       - name: Accept preinstalled Android SDK licenses
         run: |
@@ -40,6 +41,17 @@ jobs:
 
       - name: Expo Prebuild (Android)
         run: npx expo prebuild --platform android --non-interactive --clean
+
+      - name: Optimize Gradle for faster & smaller mobile APK
+        run: |
+          if grep -q "^reactNativeArchitectures=" android/gradle.properties; then
+            sed -i 's/^reactNativeArchitectures=.*/reactNativeArchitectures=arm64-v8a,armeabi-v7a/' android/gradle.properties
+          else
+            echo "reactNativeArchitectures=arm64-v8a,armeabi-v7a" >> android/gradle.properties
+          fi
+          grep -q "^org.gradle.caching=" android/gradle.properties || echo "org.gradle.caching=true" >> android/gradle.properties
+          grep -q "^org.gradle.parallel=" android/gradle.properties || echo "org.gradle.parallel=true" >> android/gradle.properties
+          grep -E "reactNativeArchitectures|org\.gradle\.(caching|parallel)" android/gradle.properties
 
       - name: Ensure signing keystore exists
         run: |
@@ -78,29 +90,28 @@ jobs:
             --ks-key-alias androiddebugkey \
             --ks-pass pass:android \
             --key-pass pass:android \
-            --out osoul-bazar-sarmaye-android.apk \
+            --out osoul-bazar-sarmaye-v1.1.0.apk \
             osoul-aligned.apk
-          "$BUILD_TOOLS/apksigner" verify osoul-bazar-sarmaye-android.apk
-          ls -lh osoul-bazar-sarmaye-android.apk
+          "$BUILD_TOOLS/apksigner" verify osoul-bazar-sarmaye-v1.1.0.apk
+          ls -lh osoul-bazar-sarmaye-v1.1.0.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: osoul-bazar-sarmaye-android-apk
-          path: osoul-bazar-sarmaye-android.apk
+          name: osoul-bazar-sarmaye-v1.1.0-apk
+          path: osoul-bazar-sarmaye-v1.1.0.apk
 
       - name: Publish Direct APK Download in GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-latest
-          name: "نسخه نصبی اندروید اصول بازار سرمایه (آفلاین)"
+          tag_name: v1.1.0
+          name: "نسخه ۱.۱.۰ — آموزش بازار سرمایه، آزمون اصول و آپشن + پادکست آفلاین"
           body: |
-            فایل نصبی مستقیم و کاملاً آفلاین اپلیکیشن **اصول بازار سرمایه ایران** برای موبایل اندروید:
-            - ۱۴۰ سوال راستی‌آزمایی‌شده در ۷ فصل مجزا با پاسخنامه تشریحی فوری و نکته طلایی
-            - ۲۴ فرمول ضروری با توضیح کاربرد و مثال عددی حل‌شده
-            - درسنامه روان برای هر ۷ فصل
-            - برنامه مطالعه ۱، ۲ و ۳ ماهه + آزمون شبیه‌ساز ۱۴۰ سوالی رسمی
-            - تغییر تم زنده (زمردی، سفید آبی، سفید صورتی) + حالت روز و شب
-            - ذخیره ۱۰۰٪ آفلاین روی گوشی (نیازی به اینترنت ندارد)
-          files: osoul-bazar-sarmaye-android.apk
+            فایل نصبی مستقیم و کاملاً آفلاین نسخه **۱.۱.۰** اپلیکیشن **آموزش بازار سرمایه ایران** برای موبایل اندروید:
+            - **صفحه خانه دسته‌بندی‌شده:** تفکیک کامل «آزمون اصول بازار سرمایه» و «آموزش آپشن سهام و آپشن کالایی» (آماده توسعه برای بخش‌های آینده)
+            - **بخش جدید آموزش آپشن سهام و آپشن کالایی:** ۸ اپیزود درسنامه روان و کامل (سهام، سکه طلا، زعفران، وجه تضمین، یونانی‌ها و استراتژی‌ها) + **۸ پادکست فارسی آفلاین با صدای گرم و محاوره‌ای** + ۱۶ تمرین تشریحی
+            - **بخش کامل آزمون اصول بازار سرمایه:** ۱۴۰ سوال راستی‌آزمایی‌شده در ۷ فصل، ۷ درسنامه کوتاه + فرمول‌های هر فصل، ۲۴ فرمول حل‌شده، برنامه ۱/۲/۳ ماهه و شبیه‌ساز آزمون رسمی
+            - **شخصی‌سازی ظاهر:** ۳ تم رنگی (زمردی، سفید آبی، سفید صورتی) + حالت روز و شب
+            - **۱۰۰٪ آفلاین:** تمامی متن‌ها، سوالات و پادکست‌های صوتی بدون نیاز به اینترنت روی گوشی کار می‌کنند.
+          files: osoul-bazar-sarmaye-v1.1.0.apk
           make_latest: true

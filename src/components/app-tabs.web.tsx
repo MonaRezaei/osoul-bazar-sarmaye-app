@@ -23,17 +23,11 @@ export default function AppTabs() {
           <TabTrigger name="index" href="/" asChild>
             <WebTabItem label="خانه" icon="home" />
           </TabTrigger>
-          <TabTrigger name="chapters" href="/chapters" asChild>
-            <WebTabItem label="فصل‌ها" icon="menu-book" />
+          <TabTrigger name="osoul" href="/osoul" asChild>
+            <WebTabItem label="آزمون اصول" icon="school" />
           </TabTrigger>
-          <TabTrigger name="formulas" href="/formulas" asChild>
-            <WebTabItem label="فرمول‌ها" icon="functions" />
-          </TabTrigger>
-          <TabTrigger name="plan" href="/plan" asChild>
-            <WebTabItem label="برنامه" icon="calendar-month" />
-          </TabTrigger>
-          <TabTrigger name="exam" href="/exam" asChild>
-            <WebTabItem label="آزمون" icon="quiz" />
+          <TabTrigger name="options" href="/options" asChild>
+            <WebTabItem label="آموزش آپشن" icon="headphones" />
           </TabTrigger>
         </WebBottomBar>
       </TabList>
@@ -99,14 +93,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row-reverse',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: Spacing.one,
+    gap: Spacing.two,
   },
   tabItem: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 6,
-    paddingHorizontal: 4,
+    paddingVertical: 7,
+    paddingHorizontal: 6,
     borderRadius: Radius.md,
     gap: 2,
   },

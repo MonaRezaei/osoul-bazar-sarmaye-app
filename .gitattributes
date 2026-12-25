@@ -1,0 +1,7 @@
+# Avoid wasting CPU/time trying to delta-compress already-compressed binary assets
+*.mp3 binary -delta
+*.m4a binary -delta
+*.png binary -delta
+*.jpg binary -delta
+*.webp binary -delta
+*.apk binary -delta

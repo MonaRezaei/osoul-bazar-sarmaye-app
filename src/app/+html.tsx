@@ -1,9 +1,11 @@
-import { ScrollViewStyleReset } from 'expo-router/html';
+import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
 export default function Root({ children }: PropsWithChildren) {
+  const { bodyAttributes, bodyNodes, htmlAttributes, headNodes } = useServerDocumentContext();
+
   return (
-    <html lang="fa" dir="rtl">
+    <html lang="fa" dir="rtl" {...htmlAttributes}>
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -19,19 +21,35 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="manifest" href="./manifest.json" />
         <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
         <ScrollViewStyleReset />
+        {headNodes}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               if ('serviceWorker' in navigator) {
+                var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
                 window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('./sw.js').catch(function() {});
+                  if (isLocal) {
+                    navigator.serviceWorker.getRegistrations().then(function(regs) {
+                      regs.forEach(function(r) { r.unregister(); });
+                    });
+                    if (window.caches) {
+                      caches.keys().then(function(keys) {
+                        keys.forEach(function(k) { caches.delete(k); });
+                      });
+                    }
+                  } else {
+                    navigator.serviceWorker.register('./sw.js').catch(function() {});
+                  }
                 });
               }
             `,
           }}
         />
       </head>
-      <body>{children}</body>
+      <body {...bodyAttributes}>
+        {children}
+        {bodyNodes}
+      </body>
     </html>
   );
 }

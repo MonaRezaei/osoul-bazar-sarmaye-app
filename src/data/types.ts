@@ -125,5 +125,6 @@ export interface UserProgress {
   completedDays: number[];
   planDuration?: StudyPlanDuration;
   completedDaysByPlan?: Partial<Record<StudyPlanDuration, number[]>>;
+  completedOptionEpisodes?: string[];
   mockAttempts: MockExamAttempt[];
 }

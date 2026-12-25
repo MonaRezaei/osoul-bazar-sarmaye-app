@@ -17,6 +17,7 @@ const DEFAULT_PROGRESS: UserProgress = {
   completedDays: [],
   planDuration: 1,
   completedDaysByPlan: { 1: [], 2: [], 3: [] },
+  completedOptionEpisodes: [],
   mockAttempts: [],
 };
 
@@ -129,6 +130,18 @@ export function useProgress() {
     });
   }, []);
 
+  const toggleOptionEpisode = useCallback((episodeId: string) => {
+    const current = storage.get<UserProgress>(PROGRESS_KEY, DEFAULT_PROGRESS);
+    const list = current.completedOptionEpisodes ?? [];
+    const exists = list.includes(episodeId);
+    storage.set<UserProgress>(PROGRESS_KEY, {
+      ...current,
+      completedOptionEpisodes: exists
+        ? list.filter((id) => id !== episodeId)
+        : [...list, episodeId],
+    });
+  }, []);
+
   const resetProgress = useCallback(() => {
     storage.set<UserProgress>(PROGRESS_KEY, DEFAULT_PROGRESS);
   }, []);
@@ -137,11 +150,13 @@ export function useProgress() {
     progress,
     planDuration,
     activeCompletedDays,
+    completedOptionEpisodes: progress.completedOptionEpisodes ?? [],
     recordAnswer,
     toggleBookmark,
     toggleFormulaBookmark,
     setPlanDuration,
     toggleStudyDay,
+    toggleOptionEpisode,
     addMockAttempt,
     resetProgress,
   };

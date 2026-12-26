@@ -1,0 +1,26 @@
+{
+  "name": "آموزش بازار سرمایه — آزمون اصول و آپشن",
+  "short_name": "بازار سرمایه",
+  "description": "اپلیکیشن آفلاین آمادگی آزمون اصول بازار سرمایه و آموزش آپشن سهام و آپشن کالایی همراه با ۸ پادکست صوتی فارسی",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa-IR",
+  "background_color": "#064E3B",
+  "theme_color": "#065F46",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
